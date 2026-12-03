@@ -1,3 +1,15 @@
+const cortes = new Set(["c-esc.jpg", "c-t.jpg", "cl1.jpg"]);
+function imagenDeCorte(ruta) {
+  return ruta.replace(".jpg", "-seccion.svg");
+}
+for (const imagen of document.images) {
+  const ruta = imagen.getAttribute("src");
+  if (cortes.has(ruta)) imagen.src = imagenDeCorte(ruta);
+}
+for (const enlace of document.querySelectorAll("a[href]")) {
+  const ruta = enlace.getAttribute("href");
+  if (cortes.has(ruta)) enlace.href = imagenDeCorte(ruta);
+}
 const visor = document.createElement("dialog");
 visor.className = "foto";
 visor.setAttribute("aria-labelledby", "titulo-foto");
@@ -31,7 +43,7 @@ menos.onclick = () => ajustar(Math.max(1, zoom - 0.5));
 cerrar.onclick = () => visor.close();
 foto.onload = () => ajustar(1);
 window.addEventListener("resize", () => ajustar(zoom));
-document.querySelectorAll('a[href$=".jpg"]').forEach(enlace => {
+document.querySelectorAll('a[href$=".jpg"], a[href$="-seccion.svg"]').forEach(enlace => {
   enlace.addEventListener("click", evento => {
     if (evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey) return;
     evento.preventDefault();
@@ -43,3 +55,4 @@ document.querySelectorAll('a[href$=".jpg"]').forEach(enlace => {
     ajustar(1);
   });
 });
+
