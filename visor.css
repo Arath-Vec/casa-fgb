@@ -1,0 +1,10 @@
+dialog.foto {width:94vw;height:90vh;height:90dvh;max-width:none;max-height:none;padding:0;border:1px solid #625f56;background:#201f1c;color:#faf7ee}
+.foto::backdrop {background:#12120fec}
+.foto[open] {display:flex;flex-direction:column}
+.foto .barra {display:flex;align-items:center;gap:.4rem;padding:.5rem .75rem}
+.foto strong {flex:1;font-weight:400}
+.foto button {font:1.5rem Arial;min-width:44px;height:44px;color:inherit;background:#383731;border:1px solid #757269;cursor:pointer}
+.foto button:disabled {opacity:.4}
+.foto .vista {flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex}
+.foto img {display:block;flex:none;margin:auto;height:auto;align-self:flex-start}
+html:has(.foto[open]) {overflow:hidden}
